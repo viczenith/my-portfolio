@@ -191,6 +191,34 @@ h2{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.035em;line-height:1;margin:
 .contact .links a:hover{color:var(--text)}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+
+:root{--shadow:0 0 0 transparent;--lift:0 0 0 transparent}
+[data-theme="light"]{
+  --shadow:0 1px 2px rgba(20,24,27,.04),0 12px 32px -12px rgba(20,24,27,.14);
+  --lift:0 2px 4px rgba(20,24,27,.04),0 24px 48px -18px rgba(20,24,27,.22)}
+body{position:relative}
+.wrap{position:relative}
+
+/* light-mode depth */
+[data-theme="light"] body{background:
+  radial-gradient(circle at 1px 1px,rgba(20,24,27,.06) 1px,transparent 1.4px) 0 0/22px 22px,var(--bg)}
+[data-theme="light"] .tile{background:radial-gradient(120% 90% at 20% 0%,rgba(242,181,68,.22),transparent 60%),#fff;box-shadow:var(--lift),0 30px 80px -30px rgba(183,121,31,.45)}
+[data-theme="light"] .el{box-shadow:var(--shadow)}
+[data-theme="light"] .el:hover{box-shadow:var(--lift)}
+[data-theme="light"] .stage{box-shadow:var(--lift)}
+[data-theme="light"] .also li img,[data-theme="light"] .also li i{box-shadow:var(--shadow)}
+[data-theme="light"] .pill.line{background:rgba(255,255,255,.7);backdrop-filter:blur(6px)}
+[data-theme="light"] .mode{background:rgba(255,255,255,.7)}
+[data-theme="light"] .contact .face{box-shadow:0 20px 40px -16px rgba(183,121,31,.6)}
+[data-theme="light"] .work .row:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%)}
+.work .row{border-radius:14px;transition:background .3s}
+
+/* periodic table: tiles fall into place once, in a wave */
+.js .table .el{opacity:0;transform:translateY(18px) scale(.96)}
+.table.in .el{opacity:1;transform:none;transition:opacity .5s ease var(--d),transform .6s cubic-bezier(.2,.7,.2,1) var(--d),border-color .3s,background .3s,box-shadow .3s}
+.table.in.filter .el{opacity:.18}
+.table.in.filter .el.hit{opacity:1}
+
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:48px;padding-top:24px}
   .tile-stage{max-width:340px}
@@ -222,6 +250,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
+  .js .table .el{opacity:1;transform:none}
 }
 </style>
 <script>
@@ -436,8 +465,13 @@ document.documentElement.dataset.theme=t})();
     var d=document.createElement('div');
     d.className='el';d.dataset.f=e[2];d.style.setProperty('--c','var(--'+e[2]+')');
     d.innerHTML='<em>'+(i+1)+'</em><b>'+e[0]+'</b><span>'+e[1]+'</span>';
+    d.style.setProperty('--d',((i%10)*45+Math.floor(i/10)*90)+'ms');
     t.appendChild(d);
   });
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){t.classList.add('in');io.disconnect()}})},{threshold:.2});
+    io.observe(t);
+  }else{t.classList.add('in')}
   var btns=[].slice.call(document.querySelectorAll('.legend button'));
   btns.forEach(function(b){
     b.addEventListener('click',function(){
