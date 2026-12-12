@@ -102,14 +102,24 @@ h2{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.035em;line-height:1;margin:
 .work li.open .body{grid-template-rows:1fr}
 .work .inner{overflow:hidden}
 .work .detail{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start;padding:0 0 38px}
-.work .detail.has-shot{grid-template-columns:minmax(0,480px) 210px;gap:96px}
+.work .detail.has-shot{grid-template-columns:minmax(0,460px) 320px;gap:80px}
 .work .copy p{margin:0 0 18px;font-size:20px;max-width:40ch;line-height:1.45}
 .work .copy .chips{margin-bottom:22px}
 .acts{display:flex;gap:18px;align-items:center}
 .state{font-size:13px;font-weight:600;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:5px 12px}
-.shot{margin:0;width:210px;aspect-ratio:9/16;border-radius:26px;padding:7px;background:#0A0D10;border:1px solid var(--line);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--c) 45%,transparent);transform:rotate(2.5deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.stage{position:relative;width:320px;aspect-ratio:4/5;border-radius:24px;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(90% 70% at 70% 15%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),
+  radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--c) 22%,transparent) 1px,transparent 1.5px) 0 0/18px 18px,var(--panel);
+  border:1px solid var(--line)}
+.shot{margin:0;width:186px;aspect-ratio:9/16;border-radius:26px;padding:6px;background:#0A0D10;border:1px solid #2B333A;
+  box-shadow:0 40px 60px -28px rgba(0,0,0,.8),0 0 0 6px color-mix(in srgb,var(--c) 10%,transparent);transform:translateY(40px) rotate(3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px;display:block}
-.work li.open .shot{transform:rotate(0)}
+.work li.open .shot{transform:translateY(34px) rotate(0)}
+.art{width:100%;height:100%;color:var(--c)}
+.art .soft{opacity:.35}
+.work li.open .art .pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.art .pulse{transform-box:fill-box;transform-origin:center}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
 .go{color:var(--c);font-weight:650;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
@@ -124,7 +134,7 @@ h2{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.035em;line-height:1;margin:
 .also li a,.also li b{white-space:nowrap}
 .also li span{color:var(--muted);text-align:right;margin-left:auto;white-space:nowrap;font-size:15px}
 .also li i{display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:var(--muted)}
-.also li img,.also li i{width:46px;height:46px;border-radius:10px;object-fit:cover;object-position:top;flex:none;border:1px solid var(--line);background:var(--panel);transition:transform .3s}
+.also li img,.also li i{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:top;flex:none;border:1px solid var(--line);background:var(--panel);transition:transform .3s}
 .also li:hover img{transform:scale(1.08) rotate(-3deg)}
 
 /* periodic table of skills */
@@ -172,7 +182,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
   .work .detail.has-shot{grid-template-columns:1fr;gap:28px}
   .also ul{grid-template-columns:1fr}
   .also li span{display:none}
-  .shot{width:180px}
+  .stage{width:100%;max-width:340px}
   .head{flex-direction:column;align-items:flex-start;gap:8px}
 }
 @media (max-width:520px){
@@ -236,64 +246,82 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
           <button class="row" aria-expanded="true" aria-controls="w3"><span class="t">Lightit SLP</span><span class="cat">Education, Ethiopia</span><span class="plus" aria-hidden="true"></span></button>
           <div class="body" id="w3"><div class="inner"><div class="detail has-shot">
             <div class="copy"><p>A science learning platform with an AI-powered virtual lab.</p><div class="chips"><span>React</span><span>Python</span><span>AI</span></div><div class="acts"><a class="go" href="https://lightit-frontend.onrender.com/" target="_blank" rel="noopener">Visit live site</a></div></div>
-            <figure class="shot"><img src="assets/lightit.jpg" alt="Lightit SLP on a phone screen" loading="lazy" width="540" height="960"></figure>
+            <div class="stage"><figure class="shot"><img src="assets/lightit.jpg" alt="Lightit SLP on a phone screen" loading="lazy" width="540" height="960"></figure></div>
           </div></div></div>
         </li>
         <li style="--c:var(--ai)">
           <button class="row" aria-expanded="false" aria-controls="w1"><span class="t">POWA AI</span><span class="cat">Creator tools</span><span class="plus" aria-hidden="true"></span></button>
-          <div class="body" id="w1"><div class="inner"><div class="detail">
+          <div class="body" id="w1"><div class="inner"><div class="detail has-shot">
             <div class="copy"><p>An AI coach for TikTok live streamers and their agencies.</p><div class="chips"><span>Python</span><span>FastAPI</span><span>NestJS</span></div><div class="acts"></div></div>
-            
+            <div class="stage" aria-hidden="true"><svg class="art" viewBox="0 0 320 400">
+  <g fill="none" stroke="currentColor"><circle class="pulse" cx="160" cy="170" r="46" stroke-width="2"/><circle cx="160" cy="170" r="70" class="soft" stroke-width="1.5"/><circle cx="160" cy="170" r="100" class="soft" stroke-width="1"/></g>
+  <circle cx="160" cy="170" r="30" fill="currentColor"/><path d="M152 158 L174 170 L152 182 Z" fill="#101418"/>
+  <rect x="128" y="112" width="64" height="22" rx="11" fill="#EE8A73"/><text x="160" y="127" text-anchor="middle" font-size="11" font-weight="800" fill="#101418" font-family="inherit">LIVE</text>
+  <g font-family="inherit" font-size="12" font-weight="600"><rect x="36" y="272" width="150" height="30" rx="15" fill="#1F272D"/><text x="52" y="291" fill="#ECE8E1">Ask them a question</text>
+  <rect x="120" y="312" width="164" height="30" rx="15" fill="currentColor"/><text x="136" y="331" fill="#101418">Try a quick giveaway</text></g>
+</svg></div>
           </div></div></div>
         </li>
         <li style="--c:var(--fe)">
           <button class="row" aria-expanded="false" aria-controls="w2"><span class="t">MediScence AI</span><span class="cat">Health</span><span class="plus" aria-hidden="true"></span></button>
           <div class="body" id="w2"><div class="inner"><div class="detail has-shot">
             <div class="copy"><p>Quick health insights, nearby doctors and emergency consultations, powered by AI.</p><div class="chips"><span>Python</span><span>NLP</span><span>ML</span></div><div class="acts"><span class="state">In progress</span></div></div>
-            <figure class="shot"><img src="assets/mediscence.jpg" alt="MediScence AI on a phone screen" loading="lazy" width="540" height="960"></figure>
+            <div class="stage"><figure class="shot"><img src="assets/mediscence.jpg" alt="MediScence AI on a phone screen" loading="lazy" width="540" height="960"></figure></div>
           </div></div></div>
         </li>
         <li style="--c:var(--db)">
           <button class="row" aria-expanded="false" aria-controls="w4"><span class="t">ConseQ-X</span><span class="cat">Business, AI</span><span class="plus" aria-hidden="true"></span></button>
           <div class="body" id="w4"><div class="inner"><div class="detail has-shot">
             <div class="copy"><p>AI-driven assessment of a company and its leadership.</p><div class="chips"><span>Python</span><span>React</span><span>AI</span></div><div class="acts"><a class="go" href="https://conse-q-x-landing.vercel.app/" target="_blank" rel="noopener">Visit live site</a></div></div>
-            <figure class="shot"><img src="assets/conseqx.jpg" alt="ConseQ-X on a phone screen" loading="lazy" width="540" height="960"></figure>
+            <div class="stage"><figure class="shot"><img src="assets/conseqx.jpg" alt="ConseQ-X on a phone screen" loading="lazy" width="540" height="960"></figure></div>
           </div></div></div>
         </li>
         <li style="--c:var(--ops)">
           <button class="row" aria-expanded="false" aria-controls="w5"><span class="t">The Babel Edit</span><span class="cat">E-commerce, USA</span><span class="plus" aria-hidden="true"></span></button>
           <div class="body" id="w5"><div class="inner"><div class="detail has-shot">
             <div class="copy"><p>A full online store with cart, checkout and Stripe payments.</p><div class="chips"><span>React</span><span>Node.js</span><span>Stripe</span></div><div class="acts"><a class="go" href="https://thebabeledit.com/" target="_blank" rel="noopener">Visit live site</a></div></div>
-            <figure class="shot"><img src="assets/babel-edit.jpg" alt="The Babel Edit on a phone screen" loading="lazy" width="540" height="960"></figure>
+            <div class="stage"><figure class="shot"><img src="assets/babel-edit.jpg" alt="The Babel Edit on a phone screen" loading="lazy" width="540" height="960"></figure></div>
           </div></div></div>
         </li>
         <li style="--c:var(--fe)">
           <button class="row" aria-expanded="false" aria-controls="w6"><span class="t">Cancer Detection</span><span class="cat">Health</span><span class="plus" aria-hidden="true"></span></button>
-          <div class="body" id="w6"><div class="inner"><div class="detail">
+          <div class="body" id="w6"><div class="inner"><div class="detail has-shot">
             <div class="copy"><p>A machine learning system for detecting cancer.</p><div class="chips"><span>Python</span><span>ML</span><span>Computer vision</span></div><div class="acts"></div></div>
-            
+            <div class="stage" aria-hidden="true"><svg class="art" viewBox="0 0 320 400">
+  <g fill="none" stroke="#3A464E" stroke-width="1.5"><circle cx="40" cy="60" r="12"/><circle cx="80" cy="60" r="14"/><circle cx="120" cy="60" r="16"/><circle cx="160" cy="60" r="13"/><circle cx="200" cy="60" r="15"/><circle cx="240" cy="60" r="12"/><circle cx="280" cy="60" r="14"/><circle cx="60" cy="104" r="16"/><circle cx="100" cy="104" r="13"/><circle cx="140" cy="104" r="15"/><circle cx="180" cy="104" r="12"/><circle cx="220" cy="104" r="14"/><circle cx="260" cy="104" r="16"/><circle cx="40" cy="148" r="15"/><circle cx="80" cy="148" r="12"/><circle cx="120" cy="148" r="14"/><circle cx="160" cy="148" r="16"/><circle cx="200" cy="148" r="13"/><circle cx="240" cy="148" r="15"/><circle cx="280" cy="148" r="12"/><circle cx="60" cy="192" r="14"/><circle cx="100" cy="192" r="16"/><circle cx="140" cy="192" r="13"/><circle cx="180" cy="192" r="15"/><circle cx="220" cy="192" r="12"/><circle cx="260" cy="192" r="14"/><circle cx="40" cy="236" r="13"/><circle cx="80" cy="236" r="15"/><circle cx="120" cy="236" r="12"/><circle cx="160" cy="236" r="14"/><circle cx="200" cy="236" r="16"/><circle cx="240" cy="236" r="13"/><circle cx="280" cy="236" r="15"/><circle cx="60" cy="280" r="12"/><circle cx="100" cy="280" r="14"/><circle cx="140" cy="280" r="16"/><circle cx="180" cy="280" r="13"/><circle cx="220" cy="280" r="15"/><circle cx="260" cy="280" r="12"/><circle cx="40" cy="324" r="16"/><circle cx="80" cy="324" r="13"/><circle cx="120" cy="324" r="15"/><circle cx="160" cy="324" r="12"/><circle cx="200" cy="324" r="14"/><circle cx="240" cy="324" r="16"/><circle cx="280" cy="324" r="13"/></g>
+  <g fill="currentColor"><circle cx="180" cy="192" r="15" opacity=".9"/><circle cx="220" cy="236" r="13" opacity=".7"/><circle cx="200" cy="236" r="6" opacity=".5"/></g>
+  <rect x="152" y="166" width="92" height="96" rx="6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <rect x="152" y="140" width="92" height="22" rx="5" fill="currentColor"/><text x="198" y="155" text-anchor="middle" font-size="11" font-weight="800" fill="#101418" font-family="inherit">Flagged</text>
+</svg></div>
           </div></div></div>
         </li>
         <li style="--c:var(--bot)">
           <button class="row" aria-expanded="false" aria-controls="w7"><span class="t">Robot training</span><span class="cat">Robotics, USA</span><span class="plus" aria-hidden="true"></span></button>
-          <div class="body" id="w7"><div class="inner"><div class="detail">
+          <div class="body" id="w7"><div class="inner"><div class="detail has-shot">
             <div class="copy"><p>Programmed and trained robotic systems for an American organisation.</p><div class="chips"><span>Robotics</span><span>Python</span><span>ML</span></div><div class="acts"></div></div>
-            
+            <div class="stage" aria-hidden="true"><svg class="art" viewBox="0 0 320 400">
+  <path d="M70 120 C120 80 220 80 250 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" class="soft"/>
+  <rect x="70" y="320" width="120" height="22" rx="6" fill="#1F272D"/>
+  <g stroke="#ECE8E1" stroke-width="16" stroke-linecap="round" fill="none"><path d="M130 320 L130 250 L200 190"/><path d="M200 190 L240 150"/></g>
+  <g fill="#101418" stroke="currentColor" stroke-width="4"><circle cx="130" cy="250" r="14"/><circle cx="200" cy="190" r="14"/><circle cx="130" cy="320" r="12"/></g>
+  <path d="M240 150 l20 -6 M240 150 l6 20" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  <circle class="pulse" cx="250" cy="150" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></div>
           </div></div></div>
         </li>
       </ul>
       <div class="also">
         <h3>Also built</h3>
         <ul>
-          <li><img src="assets/demipay.jpg" alt="" width="160" height="160" loading="lazy"><a href="https://demipay.fescode.com" target="_blank" rel="noopener">DemiPay</a><span>Payments</span></li>
-          <li><img src="assets/lior-eliora.jpg" alt="" width="160" height="160" loading="lazy"><a href="https://liorelioraproperties.com" target="_blank" rel="noopener">Lior &amp; Eliora Properties</a><span>Real estate</span></li>
-          <li><img src="assets/bizmarrow.jpg" alt="" width="160" height="160" loading="lazy"><a href="https://vikky01.pythonanywhere.com/" target="_blank" rel="noopener">Bizmarrow Learning Portal</a><span>AI learning</span></li>
-          <li><img src="assets/paau.jpg" alt="" width="160" height="160" loading="lazy"><a href="http://muhamed-school-fee-verification.fescode.com/" target="_blank" rel="noopener">PAAU University System</a><span>Education</span></li>
-          <li><img src="assets/lead-partners.jpg" alt="" width="160" height="160" loading="lazy"><a href="https://leadpartnerscltd.com" target="_blank" rel="noopener">Lead Partners Consulting</a><span>Corporate site</span></li>
-          <li><img src="assets/alvahtek.jpg" alt="" width="160" height="160" loading="lazy"><a href="https://alvahtek.com/projects/" target="_blank" rel="noopener">Alvahtek collaborations</a><span>Team projects</span></li>
-          <li><img src="assets/real-estate-ms.jpg" alt="" width="160" height="160" loading="lazy"><b>Nigeria Real Estate MS</b><span>Property</span></li>
-          <li><img src="assets/farmstore.jpg" alt="" width="160" height="160" loading="lazy"><b>FarmStore</b><span>Telegram marketplace</span></li>
-          <li><img src="assets/clock-in.jpg" alt="" width="160" height="160" loading="lazy"><b>Clock-In</b><span>Smart attendance</span></li>
+          <li><img src="assets/demipay.jpg" alt="" width="200" height="200" loading="lazy"><a href="https://demipay.fescode.com" target="_blank" rel="noopener">DemiPay</a><span>Payments</span></li>
+          <li><img src="assets/lior-eliora.jpg" alt="" width="200" height="200" loading="lazy"><a href="https://liorelioraproperties.com" target="_blank" rel="noopener">Lior &amp; Eliora Properties</a><span>Real estate</span></li>
+          <li><img src="assets/bizmarrow.jpg" alt="" width="200" height="200" loading="lazy"><a href="https://vikky01.pythonanywhere.com/" target="_blank" rel="noopener">Bizmarrow Learning Portal</a><span>AI learning</span></li>
+          <li><img src="assets/paau.jpg" alt="" width="200" height="200" loading="lazy"><a href="http://muhamed-school-fee-verification.fescode.com/" target="_blank" rel="noopener">PAAU University System</a><span>Education</span></li>
+          <li><img src="assets/lead-partners.jpg" alt="" width="200" height="200" loading="lazy"><a href="https://leadpartnerscltd.com" target="_blank" rel="noopener">Lead Partners Consulting</a><span>Corporate site</span></li>
+          <li><img src="assets/alvahtek.jpg" alt="" width="200" height="200" loading="lazy"><a href="https://alvahtek.com/projects/" target="_blank" rel="noopener">Alvahtek collaborations</a><span>Team projects</span></li>
+          <li><img src="assets/real-estate-ms.jpg" alt="" width="200" height="200" loading="lazy"><b>Nigeria Real Estate MS</b><span>Property</span></li>
+          <li><img src="assets/farmstore.jpg" alt="" width="200" height="200" loading="lazy"><b>FarmStore</b><span>Telegram marketplace</span></li>
+          <li><i aria-hidden="true">C</i><b>Clock-In</b><span>Smart attendance</span></li>
           <li><i aria-hidden="true">L</i><b>Lamba</b><span>Real estate app</span></li>
           <li><i aria-hidden="true">M</i><b>Malhak</b><span>Shopping app</span></li>
         </ul>
