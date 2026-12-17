@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cancer Detection Machine: live demo</title>
+  <meta name="description" content="Try the Cancer Detection Machine with synthetic data: the doctor's dashboard and the patient's app.">
+  <style>
+    :root {
+      --paper: #0b1522; --sheet: #142538; --screen: #0d1b2a; --ink: #f4f8fc; --quiet: #b2c3d4;
+      --rule: #2b4460; --sys: #3ee0ff; --drift: #ff6fb0;
+      --l0: #24415c; --l1: #36597a; --l2: #a9347a; --l3: #e8509b; --l4: #ff86c2;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink); background: var(--paper); line-height: 1.5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      background-image:
+        radial-gradient(1000px 500px at 85% -10%, rgb(62 224 255 / 0.13), transparent 62%),
+        radial-gradient(800px 460px at -8% 10%, rgb(255 111 176 / 0.10), transparent 60%);
+    }
+    main { max-width: 980px; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem); }
+    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--quiet); }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; margin: 1rem 0 0.8rem; max-width: 18ch; }
+    .lede { color: var(--quiet); font-size: 1.1rem; max-width: 60ch; margin: 0; }
+
+    .strip { margin: 2rem 0 2.4rem; padding: 1rem 1.1rem; border-radius: 10px; background: var(--screen);
+             border: 1px solid rgb(62 224 255 / 0.22); position: relative; overflow: hidden; }
+    .strip svg { display: block; width: 100%; height: 92px; }
+    .strip .scan { position: absolute; top: 0; bottom: 0; width: 2px; left: 0; background: var(--sys);
+                   box-shadow: 0 0 14px 3px rgb(62 224 255 / 0.6); animation: scan 5s linear infinite; }
+    @keyframes scan { from { left: 0; } 70% { left: 100%; opacity: 1; } 71%, to { left: 100%; opacity: 0; } }
+
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+    .choice { display: block; text-decoration: none; color: inherit; padding: 1.4rem 1.5rem 1.5rem;
+              border-radius: 12px; background: var(--sheet); border: 1px solid var(--rule);
+              transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+    .choice:hover, .choice:focus-visible { border-color: var(--sys); box-shadow: 0 0 0 3px rgb(62 224 255 / 0.16); transform: translateY(-2px); outline: none; }
+    .choice h2 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+    .choice p { margin: 0 0 1rem; color: var(--quiet); }
+    .choice .go { font-weight: 700; color: var(--sys); }
+    .choice .who { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; color: var(--quiet); display: block; margin-bottom: 0.8rem; }
+    .note { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--quiet); font-size: 0.9rem; max-width: 70ch; }
+    @media (prefers-reduced-motion: reduce) { .strip .scan { display: none; } .choice { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <svg viewBox="0 0 17 11" width="28" height="18" aria-hidden="true">
+        <g fill="#2b4460">
+          <rect x="0" y="0" width="3" height="3.2" rx=".6"/><rect x="3.5" y="0" width="3" height="3.2" rx=".6"/><rect x="7" y="0" width="3" height="3.2" rx=".6"/><rect x="10.5" y="0" width="3" height="3.2" rx=".6"/><rect x="14" y="0" width="3" height="3.2" rx=".6"/>
+          <rect x="0" y="3.8" width="3" height="3.2" rx=".6"/><rect x="10.5" y="3.8" width="3" height="3.2" rx=".6"/><rect x="14" y="3.8" width="3" height="3.2" rx=".6"/>
+          <rect x="0" y="7.6" width="3" height="3.2" rx=".6"/><rect x="10.5" y="7.6" width="3" height="3.2" rx=".6"/><rect x="14" y="7.6" width="3" height="3.2" rx=".6"/>
+        </g>
+        <g fill="#ff6fb0"><rect x="3.5" y="3.8" width="3" height="3.2" rx=".6"/><rect x="7" y="3.8" width="3" height="3.2" rx=".6"/><rect x="3.5" y="7.6" width="3" height="3.2" rx=".6"/><rect x="7" y="7.6" width="3" height="3.2" rx=".6"/></g>
+      </svg>
+      Cancer Detection Machine
+    </div>
+    <h1>Each person, measured against their own normal.</h1>
+    <p class="lede">
+      Smartwatch and phone readings are compared with each person's usual levels. When several
+      signals stay different for weeks, the patient and their doctor are told, with the numbers behind it.
+    </p>
+
+    <div class="strip" aria-hidden="true">
+      <svg viewBox="0 0 70 4" preserveAspectRatio="none" id="map"></svg>
+      <span class="scan"></span>
+    </div>
+
+    <div class="choices">
+      <a class="choice" href="./dashboard/">
+        <h2>Doctor's dashboard</h2>
+        <p>A caseload with patients to review first, a drift map per patient, and alerts with every signal's numbers.</p>
+        <span class="who">doctor@example.com / demo passphrase 2026</span>
+        <span class="go">Open the dashboard</span>
+      </a>
+      <a class="choice" href="./app/">
+        <h2>Patient's app</h2>
+        <p>The phone app as Halima sees it: her drift map, an alert explained in plain words, and who has looked at her data.</p>
+        <span class="who">halima@example.com / demo passphrase 2026</span>
+        <span class="go">Open the app</span>
+      </a>
+    </div>
+
+    <p class="note">
+      Both demos run on synthetic data inside your browser: nothing you do is sent anywhere, and reloading resets them.
+      Each sign-in page can fill in its details for you. The system supports doctors; it does not diagnose any condition.
+    </p>
+  </main>
+  <script>
+    // A small made-up drift map: two signals drift together near the end.
+    (function () {
+      var svg = document.getElementById('map');
+      var colours = ['#24415c', '#36597a', '#a9347a', '#e8509b', '#ff86c2'];
+      var seed = 7;
+      function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+      var cells = [];
+      for (var r = 0; r < 4; r++) {
+        for (var c = 0; c < 70; c++) {
+          if (rand() < 0.06) continue;
+          var level = rand() < 0.75 ? 0 : 1;
+          if ((r === 1 || r === 2) && c >= 52) level = Math.min(4, 2 + Math.floor((c - 52) / 6));
+          cells.push('<rect x="' + (c + 0.08) + '" y="' + (r + 0.12) + '" width="0.84" height="0.76" fill="' + colours[level] + '"/>');
+        }
+      }
+      svg.innerHTML = cells.join('');
+    })();
+  </script>
+</body>
+</html>
